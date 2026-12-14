@@ -1,9 +1,24 @@
 {% extends "base.html" %}
+
+{% block title %}Crear cuenta | Funcomics{% endblock %}
+
 {% block content %}
-<h1>Crear cuenta</h1>
-<form method="post">
-    {% csrf_token %}
-    {{ form.as_p }}
-    <button type="submit">Registrarme</button>
-</form>
+    <section class="page-container registration-page">
+        <div class="registration-panel">
+            <header class="registration-heading">
+                <p class="section-eyebrow">Únete a Funcomics</p>
+                <h1 id="registration-title">Crea tu cuenta</h1>
+                <p>Regístrate para reservar tus cómics favoritos.</p>
+            </header>
+
+            <form method="post" class="registration-form" aria-labelledby="registration-title">
+                {% csrf_token %}
+                {{ form.as_p }}
+                <div class="registration-actions">
+                    <button class="button button-primary" type="submit">Crear cuenta</button>
+                    <a class="button button-secondary" href="/">Volver al catálogo</a>
+                </div>
+            </form>
+        </div>
+    </section>
 {% endblock %}

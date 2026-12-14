@@ -367,6 +367,80 @@ img {
     padding: 2rem;
 }
 
+.registration-page {
+    max-width: 620px;
+    padding-bottom: 3rem;
+}
+
+.registration-panel {
+    padding: 2rem;
+    border-radius: 1.25rem;
+    background: var(--surface);
+    box-shadow: 0 1rem 2.5rem rgba(33, 27, 53, 0.1);
+}
+
+.registration-heading {
+    margin-bottom: 1.5rem;
+}
+
+.registration-heading h1 {
+    margin: 0;
+    font-size: clamp(1.7rem, 4vw, 2.2rem);
+    font-weight: 850;
+}
+
+.registration-heading > p:last-child {
+    margin: 0.5rem 0 0;
+    color: var(--muted);
+}
+
+.registration-form p {
+    margin: 0 0 1.15rem;
+}
+
+.registration-form label {
+    display: inline-block;
+    margin-bottom: 0.4rem;
+    font-weight: 700;
+}
+
+.registration-form input {
+    width: 100%;
+    padding: 0.7rem 0.85rem;
+    border: 1px solid #d9d3e6;
+    border-radius: 0.7rem;
+    background: #fcfbfe;
+    color: var(--ink);
+    font: inherit;
+}
+
+.registration-form input:focus {
+    border-color: var(--purple);
+    outline: 0;
+    box-shadow: 0 0 0 0.2rem rgba(108, 63, 209, 0.15);
+}
+
+.registration-form .helptext {
+    display: block;
+    margin-top: 0.35rem;
+    color: var(--muted);
+    font-size: 0.85rem;
+}
+
+.registration-form .errorlist {
+    margin: 0.3rem 0 0;
+    padding-left: 1.2rem;
+    color: #a52e38;
+    font-size: 0.9rem;
+}
+
+.registration-actions {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-top: 1.5rem;
+}
+
 .reservation-panel h2 {
     margin: 0 0 1.5rem;
     font-size: 1.6rem;
@@ -599,6 +673,7 @@ img {
     }
 
     .reservation-panel,
+    .registration-panel,
     .receipt-content {
         padding: 1.5rem;
     }
@@ -630,6 +705,14 @@ img {
     }
 
     .reservation-actions .button {
+        width: 100%;
+    }
+
+    .registration-actions {
+        flex-direction: column;
+    }
+
+    .registration-actions .button {
         width: 100%;
     }
 }
