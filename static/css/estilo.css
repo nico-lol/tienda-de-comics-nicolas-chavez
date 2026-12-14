@@ -94,9 +94,25 @@ img {
     color: var(--ink);
 }
 
+.button-header-reservations {
+    border: 2px solid #fff0a8;
+    background: var(--yellow);
+    color: var(--ink);
+    box-shadow: 0 0.25rem 0.75rem rgba(0, 0, 0, 0.2);
+    margin-right: 0.25rem;
+}
+
+.button-header-reservations:hover {
+    background: #ffdc3d;
+    color: var(--ink);
+}
+
 .site-header-user {
     color: #e4dcf8;
-    font-weight: 700;
+    font-size: 1.1rem;
+    font-weight: 800;
+    line-height: 1.25;
+    margin-right: 0.5rem;
 }
 
 .site-logout {
@@ -777,6 +793,198 @@ img {
     text-align: center;
 }
 
+.reservations-page {
+    max-width: 1200px;
+    padding-bottom: 3rem;
+}
+
+.reservations-heading {
+    margin-bottom: 1.5rem;
+    padding: 1.5rem 1.75rem;
+    border: 1px solid #e6ddf7;
+    border-radius: 1.15rem;
+    background: linear-gradient(115deg, #f1eaff, #fff8d8);
+}
+
+.reservations-heading h1 {
+    margin: 0;
+    font-size: clamp(1.7rem, 4vw, 2.2rem);
+    font-weight: 850;
+    letter-spacing: -0.035em;
+}
+
+.reservations-heading > div > p:last-child {
+    margin: 0.5rem 0 0;
+    color: var(--muted);
+}
+
+.reservation-list {
+    display: grid;
+    gap: 0.85rem;
+}
+
+.reservation-card {
+    --reservation-accent: var(--purple);
+    display: grid;
+    grid-template-columns: minmax(0, 2fr) minmax(100px, 0.65fr) minmax(140px, 0.9fr) minmax(145px, 1fr) auto;
+    align-items: center;
+    gap: 1.1rem;
+    padding: 1rem 1.2rem;
+    border: 1px solid var(--line);
+    border-left: 6px solid var(--reservation-accent);
+    border-radius: 1rem;
+    background: var(--surface);
+    box-shadow: 0 0.45rem 1.2rem rgba(33, 27, 53, 0.07);
+    transition: transform 160ms ease, box-shadow 160ms ease;
+}
+
+.reservation-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 0.8rem 1.6rem rgba(33, 27, 53, 0.12);
+}
+
+.reservation-card-label {
+    margin: 0 0 0.2rem;
+    color: var(--reservation-accent);
+    font-size: 0.7rem;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+
+.reservation-comic-details {
+    min-width: 0;
+}
+
+.reservation-comic-details h2 {
+    margin: 0;
+    font-size: 1.15rem;
+    font-weight: 850;
+    overflow-wrap: anywhere;
+}
+
+.reservation-card-meta {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+    margin: 0.35rem 0 0;
+    color: var(--muted);
+    font-size: 0.82rem;
+}
+
+.reservation-code {
+    display: inline-flex;
+    padding: 0.15rem 0.5rem;
+    border-radius: 999px;
+    background: #f1eaff;
+    color: var(--purple-dark);
+    font-size: 0.75rem;
+    font-weight: 850;
+    letter-spacing: 0.035em;
+    text-decoration: none;
+}
+
+.reservation-code:hover {
+    background: #e6dbff;
+    text-decoration: underline;
+}
+
+.reservation-stat,
+.reservation-date-block {
+    min-width: 0;
+    padding-left: 1rem;
+    border-left: 1px solid var(--line);
+}
+
+.reservation-stat {
+    display: flex;
+    flex-direction: column;
+    gap: 0.2rem;
+}
+
+.reservation-stat span,
+.reservation-date-label {
+    color: var(--muted);
+    font-size: 0.7rem;
+    font-weight: 800;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+}
+
+.reservation-stat strong {
+    color: var(--ink);
+    font-size: 1.1rem;
+    overflow-wrap: anywhere;
+}
+
+.reservation-stat-total strong {
+    color: var(--reservation-accent);
+}
+
+.reservation-date-label {
+    margin: 0 0 0.3rem;
+}
+
+.reservation-date {
+    display: inline-block;
+    padding: 0.3rem 0.5rem;
+    border-radius: 0.5rem;
+    background: #f7f3ff;
+    color: var(--purple-dark);
+    font-size: 0.78rem;
+    font-weight: 750;
+    white-space: nowrap;
+}
+
+.reservation-action {
+    white-space: nowrap;
+}
+
+.reservation-card .button-secondary {
+    border-color: #d7c8f4;
+    background: #faf8ff;
+    color: var(--purple-dark);
+}
+
+.reservation-card .button-secondary:hover {
+    background: #f0e9ff;
+}
+
+.reservations-empty-state {
+    padding: 3rem 1.5rem;
+    border: 1px solid var(--line);
+    border-radius: 1.25rem;
+    background: var(--surface);
+    box-shadow: 0 0.5rem 1.5rem rgba(33, 27, 53, 0.07);
+    text-align: center;
+}
+
+.reservations-empty-mark {
+    display: grid;
+    width: 3.5rem;
+    height: 3.5rem;
+    margin: 0 auto 1rem;
+    place-items: center;
+    border-radius: 1rem;
+    background: #f0e9ff;
+    color: var(--purple);
+    font-size: 2rem;
+    font-weight: 500;
+}
+
+.reservations-empty-state h2 {
+    margin: 0 0 0.5rem;
+    font-size: 1.35rem;
+    font-weight: 850;
+}
+
+.reservations-empty-state p {
+    max-width: 34rem;
+    margin: 0 auto 1.25rem;
+    color: var(--muted);
+}
+
 @media (max-width: 980px) {
     .comic-grid {
         grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -784,6 +992,18 @@ img {
 
     .reservation-grid {
         gap: 1.5rem;
+    }
+
+    .reservation-card {
+        grid-template-columns: minmax(0, 1.4fr) minmax(100px, 0.6fr) minmax(140px, 0.8fr);
+    }
+
+    .reservation-date-block {
+        grid-column: 1 / 3;
+    }
+
+    .reservation-action {
+        grid-column: 3;
     }
 }
 
@@ -802,6 +1022,30 @@ img {
 
     .login-form-panel {
         padding: 2rem;
+    }
+
+    .reservation-card {
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+        gap: 0.9rem;
+        padding: 1rem;
+    }
+
+    .reservation-comic-details {
+        grid-column: 1 / -1;
+    }
+
+    .reservation-stat,
+    .reservation-date-block {
+        padding-left: 0.75rem;
+    }
+
+    .reservation-date-block {
+        grid-column: 1;
+    }
+
+    .reservation-action {
+        grid-column: 2;
+        justify-self: end;
     }
 }
 
@@ -844,6 +1088,33 @@ img {
 
     .login-form-panel {
         padding: 1.5rem;
+    }
+
+    .reservations-heading {
+        padding: 1.25rem;
+    }
+
+    .reservation-card {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .reservation-comic-details,
+    .reservation-date-block,
+    .reservation-action {
+        grid-column: 1;
+    }
+
+    .reservation-stat,
+    .reservation-date-block {
+        padding: 0.65rem 0.75rem;
+        border: 1px solid var(--line);
+        border-radius: 0.7rem;
+        background: #fcfbfe;
+    }
+
+    .reservation-action {
+        justify-self: stretch;
+        width: 100%;
     }
 
     .comic-art .comic-cover,

@@ -17,9 +17,9 @@
                 <nav class="site-header-nav" aria-label="Navegación de cuenta">
                     {% if user.is_authenticated %}
                         <span class="site-header-user">Hola, {{ user.nombre|default:user.username }}</span>
+                        <a class="button button-header-reservations" href="/mis-reservas/">Mis reservas</a>
                         <form method="post" action="/logout/" class="site-logout">
                             {% csrf_token %}
-                            <a href="/mis-reservas/">Mis reservas</a>
                             <button class="button button-header-outline" type="submit">Salir</button>
                         </form>
                     {% else %}

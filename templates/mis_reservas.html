@@ -4,28 +4,53 @@
 {% block title %}Mis reservas | Funcomics{% endblock %}
 
 {% block content %}
-<div class="page-container">
-    <h1>Mis reservas</h1>
-    <table>
-        <thead>
-            <tr>
-                <th>Código</th><th>Cómic</th><th>Cantidad</th>
-                <th>Total</th><th>Fecha</th>
-            </tr>
-        </thead>
-        <tbody>
-            {% for r in reservas %}
-            <tr>
-                <td><a href="/comprobante/{{ r.id }}/">{{ r.codigo_reserva }}</a></td>
-                <td>{{ r.comic.titulo }} · Tomo {{ r.comic.numero_tomo }}</td>
-                <td>{{ r.cantidad_ejemplares }}</td>
-                <td>${{ r.valor_total|intcomma }}</td>
-                <td>{{ r.fecha_y_hora_reserva|date:"d/m/Y H:i" }}</td>
-            </tr>
-            {% empty %}
-            <tr><td colspan="5">Aún no tienes reservas.</td></tr>
-            {% endfor %}
-        </tbody>
-    </table>
-</div>
+    <section class="page-container reservations-page">
+        <header class="reservations-heading">
+            <div>
+                <p class="section-eyebrow">Tu colección</p>
+                <h1>Mis reservas</h1>
+                <p>Revisa tus cómics reservados y sus comprobantes.</p>
+            </div>
+        </header>
+
+        {% if reservas %}
+            <div class="reservation-list">
+                {% for r in reservas %}
+                    <article class="reservation-card">
+                        <div class="reservation-comic-details">
+                            <h2>{{ r.comic.titulo }}</h2>
+                            <p class="reservation-card-meta">
+                                <span>Tomo {{ r.comic.numero_tomo }}</span>
+                                <span aria-hidden="true">·</span>
+                                <a class="reservation-code" href="/comprobante/{{ r.id }}/">Código {{ r.codigo_reserva }}</a>
+                            </p>
+                        </div>
+
+                        <div class="reservation-stat">
+                            <span>Ejemplares</span>
+                            <strong>{{ r.cantidad_ejemplares }}</strong>
+                        </div>
+                        <div class="reservation-stat reservation-stat-total">
+                            <span>Total de reserva</span>
+                            <strong>${{ r.valor_total|intcomma }}</strong>
+                        </div>
+                        <div class="reservation-date-block">
+                            <p class="reservation-date-label">Fecha</p>
+                            <time class="reservation-date" datetime="{{ r.fecha_y_hora_reserva|date:'c' }}">
+                                {{ r.fecha_y_hora_reserva|date:"d/m/Y · H:i" }}
+                            </time>
+                        </div>
+                        <a class="button button-secondary reservation-action" href="/comprobante/{{ r.id }}/">Ver comprobante</a>
+                    </article>
+                {% endfor %}
+            </div>
+        {% else %}
+            <div class="reservations-empty-state">
+                <span class="reservations-empty-mark" aria-hidden="true">+</span>
+                <h2>Tu próxima aventura empieza aquí</h2>
+                <p>Aún no tienes reservas. Explora el catálogo y encuentra tu próximo cómic favorito.</p>
+                <a class="button button-primary" href="/">Explorar cómics</a>
+            </div>
+        {% endif %}
+    </section>
 {% endblock %}
