@@ -10,18 +10,20 @@
     <body>
         <header class="site-header">
             <div class="site-header-inner">
-                <a class="site-brand" href="/">Funcomics</a>
-                <p>Reserva tus cómics favoritos</p>
-                <nav>
+                <div class="site-header-identity">
+                    <a class="site-brand" href="/">Funcomics</a>
+                    <p>Reserva tus cómics favoritos</p>
+                </div>
+                <nav class="site-header-nav" aria-label="Navegación de cuenta">
                     {% if user.is_authenticated %}
-                        <span>Hola, {{ user.nombre|default:user.username }}</span>
-                        <form method="post" action="/logout/" style="display:inline">
+                        <span class="site-header-user">Hola, {{ user.nombre|default:user.username }}</span>
+                        <form method="post" action="/logout/" class="site-logout">
                             {% csrf_token %}
-                            <button type="submit">Salir</button>
+                            <button class="button button-header-outline" type="submit">Salir</button>
                         </form>
                     {% else %}
-                        <a href="/login/">Entrar</a>
-                        <a href="/registrar/">Registrarse</a>
+                        <a class="button button-header-outline" href="/login/">Iniciar sesión</a>
+                        <a class="button button-header-highlight" href="/registrar/">Registrarse</a>
                     {% endif %}
                 </nav>
             </div>

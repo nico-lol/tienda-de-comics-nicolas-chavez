@@ -1,12 +1,26 @@
 {% extends "base.html" %}
+
 {% block title %}Iniciar sesión | Funcomics{% endblock %}
+
 {% block content %}
-<h1>Iniciar sesión</h1>
-<form method="post">
-    {% csrf_token %}
-    {{ form.as_p }}
-    <input type="hidden" name="next" value="{{ next }}">
-    <button type="submit">Entrar</button>
-</form>
-<p>¿No tienes cuenta? <a href="/registrar/">Regístrate</a></p>
+    <section class="page-container login-page">
+        <div class="login-card">
+            <section class="login-form-panel" aria-labelledby="login-title">
+                <header class="login-form-heading">
+                    <p class="section-eyebrow">Acceso a tu cuenta</p>
+                    <h1 id="login-title">Iniciar sesión</h1>
+                    <p>Ingresa tus datos para continuar.</p>
+                </header>
+
+                <form method="post" class="login-form" aria-labelledby="login-title">
+                    {% csrf_token %}
+                    {{ form.as_p }}
+                    <input type="hidden" name="next" value="{{ next }}">
+                    <button class="button button-primary login-submit" type="submit">Iniciar sesión</button>
+                </form>
+
+                <p class="login-switch">¿Aún no tienes cuenta? <a href="/registrar/">Regístrate aquí</a></p>
+            </section>
+        </div>
+    </section>
 {% endblock %}

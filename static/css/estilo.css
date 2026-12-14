@@ -30,7 +30,7 @@ img {
 
 .site-header {
     margin-bottom: 2.5rem;
-    padding: 2rem 1rem;
+    padding: 1.5rem 1rem;
     background: linear-gradient(130deg, var(--ink), var(--purple-dark));
     color: #fff;
 }
@@ -38,7 +38,69 @@ img {
 .site-header-inner {
     width: min(1200px, 100%);
     margin: 0 auto;
-    text-align: center;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.5rem;
+    text-align: left;
+}
+
+.site-header-identity {
+    min-width: 0;
+}
+
+.site-header-nav {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 0.65rem;
+}
+
+.site-header-nav .button {
+    min-height: 2.5rem;
+    padding: 0.5rem 1rem;
+}
+
+.button-header-outline {
+    border: 1px solid rgba(255, 255, 255, 0.75);
+    background: transparent;
+    color: #fff;
+}
+
+.button-header-outline:hover {
+    background: rgba(255, 255, 255, 0.12);
+    color: #fff;
+}
+
+.site-header-nav > .button-header-outline {
+    border: 2px solid #c9b8ef;
+    background: rgba(201, 184, 239, 0.12);
+    color: #f4efff;
+}
+
+.site-header-nav > .button-header-outline:hover {
+    background: rgba(201, 184, 239, 0.24);
+    color: #fff;
+}
+
+.button-header-highlight {
+    background: var(--yellow);
+    color: var(--ink);
+}
+
+.button-header-highlight:hover {
+    background: #ffdc3d;
+    color: var(--ink);
+}
+
+.site-header-user {
+    color: #e4dcf8;
+    font-weight: 700;
+}
+
+.site-logout {
+    display: inline-flex;
 }
 
 .site-brand {
@@ -441,6 +503,92 @@ img {
     margin-top: 1.5rem;
 }
 
+.login-page {
+    max-width: 520px;
+    padding-bottom: 3rem;
+}
+
+.login-card {
+    overflow: hidden;
+    border-radius: 1.4rem;
+    background: var(--surface);
+    box-shadow: 0 1rem 2.5rem rgba(33, 27, 53, 0.12);
+}
+
+.login-form-panel {
+    padding: 2.75rem;
+}
+
+.login-form-heading {
+    margin-bottom: 1.75rem;
+}
+
+.login-form-heading h2 {
+    margin: 0;
+    font-size: clamp(1.7rem, 3vw, 2.2rem);
+    font-weight: 850;
+}
+
+.login-form-heading > p:last-child {
+    margin: 0.5rem 0 0;
+    color: var(--muted);
+}
+
+.login-form p {
+    margin: 0 0 1.15rem;
+}
+
+.login-form label {
+    display: inline-block;
+    margin-bottom: 0.4rem;
+    font-weight: 700;
+}
+
+.login-form input:not([type="hidden"]) {
+    width: 100%;
+    padding: 0.75rem 0.85rem;
+    border: 1px solid #d9d3e6;
+    border-radius: 0.7rem;
+    background: #fcfbfe;
+    color: var(--ink);
+    font: inherit;
+}
+
+.login-form input:not([type="hidden"]):focus {
+    border-color: var(--purple);
+    outline: 0;
+    box-shadow: 0 0 0 0.2rem rgba(108, 63, 209, 0.15);
+}
+
+.login-form .errorlist {
+    margin: 0.3rem 0 0;
+    padding-left: 1.2rem;
+    color: #a52e38;
+    font-size: 0.9rem;
+}
+
+.login-submit {
+    width: 100%;
+    min-height: 3rem;
+    margin-top: 0.25rem;
+}
+
+.login-switch {
+    margin: 1.5rem 0 0;
+    padding-top: 1rem;
+    border-top: 1px solid var(--line);
+    color: var(--muted);
+}
+
+.login-switch a {
+    color: var(--purple-dark);
+    font-weight: 800;
+}
+
+.login-switch a:hover {
+    color: var(--purple);
+}
+
 .reservation-panel h2 {
     margin: 0 0 1.5rem;
     font-size: 1.6rem;
@@ -651,6 +799,22 @@ img {
     .comic-art {
         min-height: 300px;
     }
+
+    .login-form-panel {
+        padding: 2rem;
+    }
+}
+
+@media (max-width: 600px) {
+    .site-header-inner {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.9rem;
+    }
+
+    .site-header-nav {
+        align-self: flex-end;
+    }
 }
 
 @media (max-width: 520px) {
@@ -675,6 +839,10 @@ img {
     .reservation-panel,
     .registration-panel,
     .receipt-content {
+        padding: 1.5rem;
+    }
+
+    .login-form-panel {
         padding: 1.5rem;
     }
 
