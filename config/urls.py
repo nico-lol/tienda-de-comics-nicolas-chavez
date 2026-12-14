@@ -13,6 +13,7 @@ urlpatterns = [
     path('registrar/', views.registrar_usuario),
     path('login/', auth_views.LoginView.as_view(template_name='login.html'), name='Iniciar sesión'),
     path('logout/', auth_views.LogoutView.as_view(), name='Cerrar sesión'),
+    path('mis-reservas/', views.mis_reservas, name='Mis reservas'),
 ]
 
 if settings.DEBUG:

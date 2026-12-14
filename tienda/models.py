@@ -35,3 +35,6 @@ class Reserva(models.Model):
 
     def __str__(self):
         return f"Reserva de {self.usuario} para {self.comic.titulo}"
+
+    def valor_total(self):
+        return self.comic.precio * self.cantidad_ejemplares

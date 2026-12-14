@@ -105,3 +105,13 @@ def registrar_usuario(request):
             form.save()
             return redirect('/login/')
     return render(request, 'registrar.html', {'form': form})
+
+@login_required
+def mis_reservas(request):
+    reservas = (
+        Reserva.objects
+        .filter(usuario=request.user)
+        .select_related('comic')
+        .order_by('-fecha_y_hora_reserva')
+    )
+    return render(request, 'mis_reservas.html', {'reservas': reservas})

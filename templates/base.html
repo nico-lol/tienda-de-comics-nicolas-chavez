@@ -19,6 +19,7 @@
                         <span class="site-header-user">Hola, {{ user.nombre|default:user.username }}</span>
                         <form method="post" action="/logout/" class="site-logout">
                             {% csrf_token %}
+                            <a href="/mis-reservas/">Mis reservas</a>
                             <button class="button button-header-outline" type="submit">Salir</button>
                         </form>
                     {% else %}
