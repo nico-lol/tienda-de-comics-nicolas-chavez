@@ -1,6 +1,8 @@
 from django import forms
 from django.core.validators import RegexValidator
 from tienda.models import Comic
+from django.contrib.auth.models import User
+from django.contrib.auth.forms import UserCreationForm
 
 class FormReserva(forms.Form):
     id_comic = forms.CharField(widget=forms.HiddenInput())
@@ -41,4 +43,18 @@ class FormReserva(forms.Form):
             )
 
         return cantidad_de_ejemplares
-        
+
+class FormRegistroUsuario(UserCreationForm):
+    username = forms.CharField(label='Nombre de usuario', max_length=150)
+    nombre = forms.CharField(label='Primer nombre', max_length=150)
+    email = forms.EmailField(label='Correo electrónico')
+
+    class Meta:
+        model = User
+        fields = ('username', 'nombre', 'email')
+
+    def clean_email(self):
+        email = self.cleaned_data['email'].lower()
+        if User.objects.filter(email__iexact=email).exists():
+            raise forms.ValidationError('Este correo electrónico ya está registrado.')
+        return email

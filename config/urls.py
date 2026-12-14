@@ -9,6 +9,7 @@ urlpatterns = [
     path('', views.index),
     path('reservar/<int:id_comic>/', views.reservar),
     path('comprobante/<int:id_reserva>/', views.comprobante),
+    path('registrar/', views.registrar_usuario),
 ]
 
 if settings.DEBUG:

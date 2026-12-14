@@ -1,6 +1,6 @@
 from django.shortcuts import get_object_or_404, render, redirect
 from tienda.models import Comic, Editorial, Reserva
-from tienda.forms import FormReserva
+from tienda.forms import FormReserva, FormRegistroUsuario
 import datetime
 import secrets
 
@@ -90,3 +90,12 @@ def reservar(request, id_comic):
 
     data = {'form': form, 'comic': comic}
     return render(request, 'reservar.html', data)
+
+def registrar_usuario(request):
+    form = FormRegistroUsuario()
+    if request.method == 'POST':
+        form = FormRegistroUsuario(request.POST)
+        if form.is_valid():
+            form.save()
+            return redirect('/')
+    return render(request, 'registrar.html', {'form': form})
