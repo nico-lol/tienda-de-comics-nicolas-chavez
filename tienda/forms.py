@@ -6,8 +6,6 @@ from django.contrib.auth.forms import UserCreationForm
 
 class FormReserva(forms.Form):
     id_comic = forms.CharField(widget=forms.HiddenInput())
-    nombre = forms.CharField()
-    correo = forms.EmailField()
     rut = forms.CharField(
         min_length=8,
         max_length=9,
@@ -21,8 +19,6 @@ class FormReserva(forms.Form):
     cantidad_de_ejemplares = forms.IntegerField(min_value=1, max_value=3)
 
     id_comic.widget.attrs.update({'class': 'form-control'})
-    nombre.widget.attrs.update({'class': 'form-control'})
-    correo.widget.attrs.update({'class': 'form-control'})
     rut.widget.attrs.update({'class': 'form-control'})
     cantidad_de_ejemplares.widget.attrs.update({'class': 'form-control'})
 

@@ -1,4 +1,5 @@
 from django.shortcuts import get_object_or_404, render, redirect
+from django.contrib.auth.decorators import login_required
 from tienda.models import Comic, Editorial, Reserva
 from tienda.forms import FormReserva, FormRegistroUsuario
 import datetime
@@ -51,6 +52,7 @@ def generar_codigo_reserva():
         if not Reserva.objects.filter(codigo_reserva=codigo).exists():
             return codigo
 
+@login_required
 def reservar(request, id_comic):
     comic = get_object_or_404(
         Comic,
@@ -76,8 +78,7 @@ def reservar(request, id_comic):
 
                 reserva = Reserva()
                 reserva.comic = comic
-                reserva.nombre_cliente = form.cleaned_data['nombre']
-                reserva.correo_cliente = form.cleaned_data['correo']
+                reserva.usuario = request.user
                 reserva.rut_cliente = form.cleaned_data['rut']
                 reserva.cantidad_ejemplares = cantidad_ejemplares
                 reserva.fecha_y_hora_reserva = datetime.datetime.now()
