@@ -97,5 +97,5 @@ def registrar_usuario(request):
         form = FormRegistroUsuario(request.POST)
         if form.is_valid():
             form.save()
-            return redirect('/')
+            return redirect('/login/')
     return render(request, 'registrar.html', {'form': form})
