@@ -35,8 +35,13 @@ def formatear_rut(rut):
     cuerpo = f'{int(rut_limpio[:-1]):,}'.replace(',', '.')
     return f'{cuerpo}-{rut_limpio[-1]}'
 
+@login_required
 def comprobante(request, id_reserva):
-    reserva = Reserva.objects.select_related('comic').get(id=id_reserva)
+    reserva = get_object_or_404(
+        Reserva.objects.select_related('comic'),
+        id=id_reserva,
+        usuario=request.user,
+    )
     valor_total = reserva.comic.precio * reserva.cantidad_ejemplares
     rut_formateado = formatear_rut(reserva.rut_cliente)
     data = {
