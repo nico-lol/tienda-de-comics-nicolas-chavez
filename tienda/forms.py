@@ -3,6 +3,7 @@ from django.core.validators import RegexValidator
 from tienda.models import Comic
 from django.contrib.auth.models import User
 from django.contrib.auth.forms import UserCreationForm
+from tienda.validators import validar_rut
 
 class FormReserva(forms.Form):
     id_comic = forms.CharField(widget=forms.HiddenInput())
@@ -13,7 +14,8 @@ class FormReserva(forms.Form):
             RegexValidator(
                 regex=r'^[0-9]+[Kk]?$',
                 message='El RUT debe contener números y puede terminar con la letra K.',
-            )
+            ),
+            validar_rut,
         ],
     )
     cantidad_de_ejemplares = forms.IntegerField(min_value=1, max_value=3)
