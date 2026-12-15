@@ -6,11 +6,12 @@ from django.conf.urls.static import static
 from rest_framework.routers import DefaultRouter
 from rest_framework_simplejwt.views import TokenObtainPairView, TokenRefreshView
 from tienda import views
-from tienda.api import ComicViewSet, EditorialViewSet
+from tienda.api import ComicViewSet, EditorialViewSet, ReservaViewSet
 
 router = DefaultRouter()
 router.register('editoriales', EditorialViewSet)
 router.register('comics', ComicViewSet)
+router.register('reservas', ReservaViewSet, basename='reserva')
 
 urlpatterns = [
     path('admin/', admin.site.urls),

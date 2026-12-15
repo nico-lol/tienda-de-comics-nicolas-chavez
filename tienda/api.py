@@ -1,6 +1,7 @@
-from rest_framework import mixins, viewsets
-from .models import Comic, Editorial
-from .serializers import ComicSerializer, EditorialSerializer
+from rest_framework import mixins, viewsets, permissions
+from .models import Comic, Editorial, Reserva
+from .serializers import ComicSerializer, EditorialSerializer, ReservaSerializer
+from .views import generar_codigo_reserva
 
 class EditorialViewSet(mixins.ListModelMixin, viewsets.GenericViewSet):
     queryset = Editorial.objects.order_by('nombre')
@@ -20,3 +21,24 @@ class ComicViewSet(viewsets.ReadOnlyModelViewSet):
         if buscar:
             comics = comics.filter(titulo__icontains=buscar)
         return comics
+
+class ReservaViewSet(mixins.ListModelMixin,
+                     mixins.RetrieveModelMixin,
+                     mixins.CreateModelMixin,
+                     viewsets.GenericViewSet):
+    serializer_class = ReservaSerializer
+    permission_classes = [permissions.IsAuthenticated]
+
+    def get_queryset(self):
+        return (Reserva.objects.filter(usuario=self.request.user)
+                .select_related('comic')
+                .order_by('-fecha_y_hora_reserva'))
+
+    def perform_create(self, serializer):
+        comic = serializer.validated_data['comic']
+        comic.stock -= serializer.validated_data['cantidad_ejemplares']
+        comic.save()
+        serializer.save(
+            usuario=self.request.user,
+            codigo_reserva=generar_codigo_reserva(),
+        )
