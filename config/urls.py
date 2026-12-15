@@ -5,10 +5,11 @@ from django.conf import settings
 from django.conf.urls.static import static
 from rest_framework.routers import DefaultRouter
 from tienda import views
-from tienda.api import EditorialViewSet
+from tienda.api import ComicViewSet, EditorialViewSet
 
 router = DefaultRouter()
 router.register('editoriales', EditorialViewSet)
+router.register('comics', ComicViewSet)
 
 urlpatterns = [
     path('admin/', admin.site.urls),
