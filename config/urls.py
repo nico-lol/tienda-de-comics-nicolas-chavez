@@ -1,9 +1,14 @@
 from django.contrib import admin
-from django.urls import path
+from django.urls import include, path
+from django.contrib.auth import views as auth_views
 from django.conf import settings
 from django.conf.urls.static import static
+from rest_framework.routers import DefaultRouter
 from tienda import views
-from django.contrib.auth import views as auth_views
+from tienda.api import EditorialViewSet
+
+router = DefaultRouter()
+router.register('editoriales', EditorialViewSet)
 
 urlpatterns = [
     path('admin/', admin.site.urls),
@@ -14,6 +19,7 @@ urlpatterns = [
     path('login/', auth_views.LoginView.as_view(template_name='login.html'), name='Iniciar sesión'),
     path('logout/', auth_views.LogoutView.as_view(), name='Cerrar sesión'),
     path('mis-reservas/', views.mis_reservas, name='Mis reservas'),
+    path('api/', include(router.urls)),
 ]
 
 if settings.DEBUG:
