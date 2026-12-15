@@ -4,6 +4,7 @@ from django.contrib.auth import views as auth_views
 from django.conf import settings
 from django.conf.urls.static import static
 from rest_framework.routers import DefaultRouter
+from rest_framework_simplejwt.views import TokenObtainPairView, TokenRefreshView
 from tienda import views
 from tienda.api import ComicViewSet, EditorialViewSet
 
@@ -21,6 +22,8 @@ urlpatterns = [
     path('logout/', auth_views.LogoutView.as_view(), name='Cerrar sesión'),
     path('mis-reservas/', views.mis_reservas, name='Mis reservas'),
     path('api/', include(router.urls)),
+    path('api/token/', TokenObtainPairView.as_view()),
+    path('api/token/refresh/', TokenRefreshView.as_view()),
 ]
 
 if settings.DEBUG:
