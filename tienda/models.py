@@ -28,7 +28,7 @@ class Reserva(models.Model):
         on_delete=models.CASCADE,
         related_name='reservas',
     )
-    rut_cliente = models.CharField(max_length=10, unique=True)
+    rut_cliente = models.CharField(max_length=10)
     cantidad_ejemplares = models.PositiveIntegerField()
     fecha_y_hora_reserva = models.DateTimeField(auto_now_add=True)
     codigo_reserva = models.CharField(max_length=10, unique=True)
