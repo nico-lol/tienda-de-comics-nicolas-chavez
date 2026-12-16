@@ -44,6 +44,7 @@ class ComicSerializer(serializers.ModelSerializer):
         model = Comic
         fields = ['id', 'titulo', 'editorial', 'numero_tomo', 'tapa_dura',
                   'precio', 'stock', 'agotado', 'disponible', 'portada']
+        read_only_fields = ['titulo', 'numero_tomo', 'tapa_dura', 'portada']
 
     def get_agotado(self, obj):
         return obj.stock == 0
