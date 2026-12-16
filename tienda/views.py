@@ -8,7 +8,7 @@ import secrets
 def index(request):
     search_query = request.GET.get('q', '').strip()
     selected_editorial = request.GET.get('editorial', '')
-    comics = Comic.objects.select_related('editorial').all()
+    comics = Comic.objects.select_related('editorial').filter(disponible=True)
 
     if search_query:
         comics = comics.filter(titulo__icontains=search_query)
