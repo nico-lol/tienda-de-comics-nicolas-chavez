@@ -25,12 +25,16 @@ MEDIA_DIR = os.path.join(BASE_DIR, 'media')
 # See https://docs.djangoproject.com/en/6.1/howto/deployment/checklist/
 
 # SECURITY WARNING: keep the secret key used in production secret!
-SECRET_KEY = 'django-insecure-^%3%b+ze_#u2*j@n^guar##j6r1a6e011@2tp+65uc0(xywt*6'
+SECRET_KEY = os.environ.get(
+    'SECRET_KEY',
+    'clave-solo-para-desarrollo',
+)
 
 # SECURITY WARNING: don't run with debug turned on in production!
-DEBUG = True
+DEBUG = os.environ.get('DEBUG', 'True') == 'True'
 
-ALLOWED_HOSTS = []
+ALLOWED_HOSTS = ['127.0.0.1', 'localhost', 'nico24.pythonanywhere.com']
+CSRF_TRUSTED_ORIGINS = ['https://nico24.pythonanywhere.com']
 
 
 # Application definition
@@ -126,6 +130,8 @@ STATIC_URL = 'static/'
 STATICFILES_DIRS = [
     STATIC_DIR,
 ]
+
+STATIC_ROOT = os.path.join(BASE_DIR, 'staticfiles')
 
 MEDIA_URL = 'media/'
 MEDIA_ROOT = MEDIA_DIR
