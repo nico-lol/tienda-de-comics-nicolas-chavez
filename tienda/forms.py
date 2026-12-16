@@ -44,12 +44,12 @@ class FormReserva(forms.Form):
 
 class FormRegistroUsuario(UserCreationForm):
     username = forms.CharField(label='Nombre de usuario', max_length=150)
-    nombre = forms.CharField(label='Primer nombre', max_length=150)
+    first_name = forms.CharField(label='Primer nombre', max_length=150)
     email = forms.EmailField(label='Correo electrónico')
 
     class Meta:
         model = User
-        fields = ('username', 'nombre', 'email')
+        fields = ('username', 'first_name', 'email')
 
     def clean_email(self):
         email = self.cleaned_data['email'].lower()
